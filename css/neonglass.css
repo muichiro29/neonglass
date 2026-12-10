@@ -635,7 +635,7 @@ html.dark .fi-simple-card:hover {
   background: rgb(var(--ng-surface-2) / 0.8) !important;
   border-color: rgb(var(--ng-border) / 0.85) !important;
 }
-.fi-btn[wire\\:click*="power"],
+.fi-btn[wire\:click*="power"],
 button[data-action="start"],
 button[data-action="restart"],
 button[data-action="stop"] {
@@ -1948,10 +1948,6 @@ html[data-ng-compact="1"] .fi-panel-admin .fi-wi-stats-overview-stat {
 }
 
 /* Native dashboard cards: fluid grid */
-.ng-native .ng-grid,
-.ng-native [class*="ng-srv"] {
-  /* keep existing; ensure min touch */
-}
 .ng-native .ng-srv {
   min-height: 0;
 }
@@ -2189,6 +2185,7 @@ html.dark .fi-section, html.dark .fi-ta-ctn, html.dark .fi-wi-stats-overview-sta
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
           mask-composite: exclude;
   opacity: 0.85;
 }
@@ -4702,6 +4699,72 @@ html:not(.dark) .fi-fo-date-time-picker-panel {
   border-color: rgb(100 120 200 / 0.28);
   color: rgb(15 23 42);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 20px 48px -14px rgb(60 80 160 / 0.3);
+}
+
+/* Select menus in dialogs must escape the scrollport without breaking modal scroll. */
+html .fi-modal-content:has(.fi-select-input-list:not([style*="display: none"])) {
+  overflow: visible !important;
+}
+html .fi-modal .fi-select-input-list {
+  z-index: 100 !important;
+  max-height: min(18rem, 40dvh) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+html .fi-modal .fi-select-input-list input {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgb(var(--ng-bg-elevated)) !important;
+}
+
+/* ─── Global search, topbar controls and chart widgets ───────────────────── */
+html body .fi-global-search-field,
+html body .fi-global-search-input {
+  color: rgb(var(--ng-text)) !important;
+}
+html body .fi-global-search-field:focus-within,
+html body .fi-global-search-input:focus {
+  border-color: rgb(var(--ng-accent) / 0.65) !important;
+  box-shadow: 0 0 0 3px rgb(var(--ng-accent) / 0.16) !important;
+}
+html body .fi-global-search-results-ctn,
+html body .fi-global-search-results,
+html body .fi-global-search-result-group {
+  color: rgb(var(--ng-text)) !important;
+}
+html body .fi-global-search-result:hover,
+html body .fi-global-search-result[aria-selected="true"] {
+  background: rgb(var(--ng-accent) / 0.12) !important;
+}
+html body .fi-topbar .fi-icon-btn,
+html body .fi-topbar-item .fi-icon-btn {
+  border-radius: var(--ng-radius-sm) !important;
+  color: rgb(var(--ng-text-muted)) !important;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease !important;
+}
+html body .fi-topbar .fi-icon-btn:hover,
+html body .fi-topbar-item .fi-icon-btn:hover {
+  color: rgb(var(--ng-accent-soft)) !important;
+  background: rgb(var(--ng-accent) / 0.1) !important;
+}
+html body .fi-wi-chart,
+html body .fi-wi-chart-widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(var(--ng-border) / var(--ng-border-opacity)) !important;
+  border-radius: var(--ng-radius) !important;
+  background: rgb(var(--ng-surface) / 0.74) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04) !important;
+}
+html body .fi-wi-chart canvas,
+html body .fi-wi-chart-widget canvas {
+  max-width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .fi-topbar .fi-icon-btn,
+  html body .fi-topbar-item .fi-icon-btn { transition: none !important; }
 }
 html:not(.dark) .fi-fo-date-time-picker-panel select,
 html:not(.dark) .fi-fo-date-time-picker-panel input[type="number"] {
